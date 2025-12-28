@@ -243,7 +243,12 @@ public class Commands implements CommandExecutor, TabCompleter {
                                         if (ImageFrame.uploadServiceEnabled && url.equalsIgnoreCase("upload")) {
                                             UUID user = isConsole ? ImageMap.CONSOLE_CREATOR : player.getUniqueId();
                                             PendingUpload pendingUpload = ImageFrame.imageUploadManager.newPendingUpload(user);
-                                            Scheduler.runTaskLaterAsynchronously(ImageFrame.plugin, () -> sendMessage(sender, translatable(UPLOAD_LINK, Component.text(pendingUpload.getUrl(ImageFrame.uploadServiceDisplayURL, user)).color(NamedTextColor.YELLOW)).color(NamedTextColor.GREEN)), 2);
+                                            Scheduler.runTaskLaterAsynchronously(ImageFrame.plugin, () -> sendMessage(sender, translatable(
+                                                UPLOAD_LINK,
+                                                Component.text(pendingUpload.getUrl(ImageFrame.uploadServiceDisplayURL, user))
+                                                    .color(NamedTextColor.YELLOW))
+                                                    .clickEvent(ClickEvent.openUrl(pendingUpload.getUrl(ImageFrame.uploadServiceDisplayURL, user)))
+                                                .color(NamedTextColor.GREEN)), 2);
                                             url = pendingUpload.getFileBlocking().toURI().toURL().toString();
                                         }
                                         if (HTTPRequestUtils.getContentSize(url) > ImageFrame.maxImageFileSize) {
@@ -397,7 +402,12 @@ public class Commands implements CommandExecutor, TabCompleter {
                                             if (ImageFrame.uploadServiceEnabled && url.equalsIgnoreCase("upload")) {
                                                 UUID user = player.getUniqueId();
                                                 PendingUpload pendingUpload = ImageFrame.imageUploadManager.newPendingUpload(user);
-                                                Scheduler.runTaskLaterAsynchronously(ImageFrame.plugin, () -> sendMessage(sender, translatable(UPLOAD_LINK, Component.text(pendingUpload.getUrl(ImageFrame.uploadServiceDisplayURL, user)).color(NamedTextColor.YELLOW)).color(NamedTextColor.GREEN)), 2);
+                                                Scheduler.runTaskLaterAsynchronously(ImageFrame.plugin, () -> sendMessage(sender, translatable(
+                                                    UPLOAD_LINK,
+                                                    Component.text(pendingUpload.getUrl(ImageFrame.uploadServiceDisplayURL, user))
+                                                        .color(NamedTextColor.YELLOW))
+                                                        .clickEvent(ClickEvent.openUrl(pendingUpload.getUrl(ImageFrame.uploadServiceDisplayURL, user)))
+                                                    .color(NamedTextColor.GREEN)), 2);
                                                 url = pendingUpload.getFileBlocking().toURI().toURL().toString();
                                             }
                                             if (!ImageFrame.isURLAllowed(url)) {
@@ -844,7 +854,12 @@ public class Commands implements CommandExecutor, TabCompleter {
                                         if (ImageFrame.uploadServiceEnabled && urlImageMap.getUrl().equalsIgnoreCase("upload")) {
                                             UUID user = !(sender instanceof Player) ? ImageMap.CONSOLE_CREATOR : ((Player) sender).getUniqueId();
                                             PendingUpload pendingUpload = ImageFrame.imageUploadManager.newPendingUpload(user);
-                                            Scheduler.runTaskLaterAsynchronously(ImageFrame.plugin, () -> sendMessage(sender, translatable(UPLOAD_LINK, Component.text(pendingUpload.getUrl(ImageFrame.uploadServiceDisplayURL, user)).color(NamedTextColor.YELLOW)).color(NamedTextColor.GREEN)), 2);
+                                            Scheduler.runTaskLaterAsynchronously(ImageFrame.plugin, () -> sendMessage(sender, translatable(
+                                                UPLOAD_LINK,
+                                                Component.text(pendingUpload.getUrl(ImageFrame.uploadServiceDisplayURL, user))
+                                                    .color(NamedTextColor.YELLOW))
+                                                    .clickEvent(ClickEvent.openUrl(pendingUpload.getUrl(ImageFrame.uploadServiceDisplayURL, user)))
+                                                .color(NamedTextColor.GREEN)), 2);
                                             String newUrl = pendingUpload.getFileBlocking().toURI().toURL().toString();
                                             if (HTTPRequestUtils.getContentSize(newUrl) > ImageFrame.maxImageFileSize) {
                                                 sendMessage(sender, translatable(IMAGE_OVER_MAX_FILE_SIZE, ImageFrame.maxImageFileSize).color(NamedTextColor.RED));
